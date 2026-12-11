@@ -18,6 +18,20 @@ public class HibernateService implements AutoCloseable {
         this.sessionFactory = new Configuration().configure("hibernate.cfg.xml").buildSessionFactory();
     }
 
+    public int guardarClienteConCitas(Cliente cliente) {
+        try (Session session = sessionFactory.openSession()) {
+            Transaction tx = session.beginTransaction();
+            try {
+                session.persist(cliente);
+                tx.commit();
+                return cliente.getId();
+            } catch (RuntimeException e) {
+                tx.rollback();
+                throw e;
+            }
+        }
+    }
+
     @Override
     public void close() {
         sessionFactory.close();
