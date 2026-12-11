@@ -31,6 +31,14 @@ public class HibernateService implements AutoCloseable {
             }
         }
     }
+    public Cliente buscarFichaCompleta(int id) {
+        try (Session session = sessionFactory.openSession()) {
+            return session.createQuery(
+                            "select distinct c from Cliente c left join fetch c.citas where c.id = :id", Cliente.class)
+                    .setParameter("id", id)
+                    .uniqueResult();
+        }
+    }
 
     @Override
     public void close() {

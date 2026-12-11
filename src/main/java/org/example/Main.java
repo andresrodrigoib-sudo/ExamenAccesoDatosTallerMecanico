@@ -31,6 +31,7 @@ public class Main {
                     .forEach((id, total) -> System.out.println("Cliente " + id + ": " + total));
         }
 
+
         try (HibernateService hibernate = new HibernateService()) {
             Cliente nuevo = new Cliente("Talleres Ortega", "Empresa", LocalDate.of(2026, 12, 1),
                     "Pablo Ortega", "611000111", LocalDate.of(2026, 12, 5));
