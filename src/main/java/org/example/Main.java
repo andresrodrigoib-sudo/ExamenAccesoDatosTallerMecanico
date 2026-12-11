@@ -32,7 +32,10 @@ public class Main {
         }
 
         try (HibernateService hibernate = new HibernateService()) {
-            System.out.println("Hibernate iniciado");
-        }
+            Cliente nuevo = new Cliente("Talleres Ortega", "Empresa", LocalDate.of(2026, 12, 1),
+                    "Pablo Ortega", "611000111", LocalDate.of(2026, 12, 5));
+            nuevo.addCita(new Cita(LocalDate.of(2026, 12, 5), "Cambio de correa de distribución", new BigDecimal("320.00")));
+            nuevo.addCita(new Cita(LocalDate.of(2026, 12, 2), "Diagnosis electrónica", new BigDecimal("60.00")));
+            System.out.println("Cliente guardado con id " + hibernate.guardarClienteConCitas(nuevo));        }
     }
 }
