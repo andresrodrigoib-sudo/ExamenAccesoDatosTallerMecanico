@@ -82,6 +82,40 @@ public class JdbcService implements AutoCloseable {
         }
         return insertados;
     }
+    public int registrarCita(int clienteId, LocalDate fecha, String motivo, BigDecimal importe) throws SQLException {
+        String insertCita = "INSERT INTO cita (fecha, motivo, importe, cliente_id) VALUES (?, ?, ?, ?)";
+        String updateCliente = "UPDATE cliente SET ultima_cita = ? WHERE id = ? AND (ultima_cita IS NULL OR ultima_cita < ?)";
+
+        conexion.setAutoCommit(false);
+        try (PreparedStatement psCita = conexion.prepareStatement(insertCita, Statement.RETURN_GENERATED_KEYS);
+             PreparedStatement psCliente = conexion.prepareStatement(updateCliente)) {
+
+            psCita.setDate(1, aFecha(fecha));
+            psCita.setString(2, motivo);
+            psCita.setBigDecimal(3, importe);
+            psCita.setInt(4, clienteId);
+            psCita.executeUpdate();
+
+            int citaId;
+            try (ResultSet claves = psCita.getGeneratedKeys()) {
+                claves.next();
+                citaId = claves.getInt(1);
+            }
+
+            psCliente.setDate(1, aFecha(fecha));
+            psCliente.setInt(2, clienteId);
+            psCliente.setDate(3, aFecha(fecha));
+            psCliente.executeUpdate();
+
+            conexion.commit();
+            return citaId;
+        } catch (SQLException e) {
+            conexion.rollback();
+            throw e;
+        } finally {
+            conexion.setAutoCommit(true);
+        }
+    }
 
     private Date aFecha(LocalDate fecha) {
         return fecha == null ? null : Date.valueOf(fecha);

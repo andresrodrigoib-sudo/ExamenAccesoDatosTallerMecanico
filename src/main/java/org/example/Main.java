@@ -4,6 +4,7 @@ import org.example.records.ClienteJson;
 import org.example.servicios.FicherosService;
 import org.example.servicios.JdbcService;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -21,6 +22,8 @@ public class Main {
         try (JdbcService jdbc = new JdbcService()) {
             System.out.println("Insertados: " + jdbc.importarClientes(clientes));
             System.out.println("Insertados: " + jdbc.importarClientes(clientes));
+            int citaId = jdbc.registrarCita(1, LocalDate.of(2026, 12, 10), "Revisión de frenos", new BigDecimal("120.00"));
+            System.out.println("Cita registrada con id " + citaId);
         }
     }
 }
