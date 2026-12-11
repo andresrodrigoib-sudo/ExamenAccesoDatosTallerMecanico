@@ -1,7 +1,10 @@
 package org.example;
 
+import org.example.entidades.Cita;
+import org.example.entidades.Cliente;
 import org.example.records.ClienteJson;
 import org.example.servicios.FicherosService;
+import org.example.servicios.HibernateService;
 import org.example.servicios.JdbcService;
 
 import java.math.BigDecimal;
@@ -24,7 +27,12 @@ public class Main {
             System.out.println("Insertados: " + jdbc.importarClientes(clientes));
             int citaId = jdbc.registrarCita(1, LocalDate.of(2026, 12, 10), "Revisión de frenos", new BigDecimal("120.00"));
             System.out.println("Cita registrada con id " + citaId);
-            jdbc.facturacionPorCliente().forEach((id, total) -> System.out.println("Cliente " + id + ": " + total));
+            jdbc.facturacionPorCliente()
+                    .forEach((id, total) -> System.out.println("Cliente " + id + ": " + total));
+        }
+
+        try (HibernateService hibernate = new HibernateService()) {
+            System.out.println("Hibernate iniciado");
         }
     }
 }
