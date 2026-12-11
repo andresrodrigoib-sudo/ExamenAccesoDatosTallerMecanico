@@ -116,6 +116,19 @@ public class JdbcService implements AutoCloseable {
             conexion.setAutoCommit(true);
         }
     }
+    public Map<Integer, BigDecimal> facturacionPorCliente() throws SQLException {
+        String consulta = "SELECT c.id, COALESCE(SUM(ci.importe), 0) AS total "
+                + "FROM cliente c LEFT JOIN cita ci ON ci.cliente_id = c.id "
+                + "GROUP BY c.id ORDER BY c.id";
+        Map<Integer, BigDecimal> facturacion = new LinkedHashMap<>();
+        try (PreparedStatement ps = conexion.prepareStatement(consulta);
+             ResultSet resultado = ps.executeQuery()) {
+            while (resultado.next()) {
+                facturacion.put(resultado.getInt("id"), resultado.getBigDecimal("total"));
+            }
+        }
+        return facturacion;
+    }
 
     private Date aFecha(LocalDate fecha) {
         return fecha == null ? null : Date.valueOf(fecha);
