@@ -19,7 +19,8 @@ public class Main {
         System.out.println(ficheros.generarAgenda(clientes, LocalDate.of(2026, 1, 1)));
 
         try (JdbcService jdbc = new JdbcService()) {
-            System.out.println("Conexión JDBC establecida");
+            System.out.println("Insertados: " + jdbc.importarClientes(clientes));
+            System.out.println("Insertados: " + jdbc.importarClientes(clientes));
         }
     }
 }
